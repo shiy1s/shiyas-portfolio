@@ -33,26 +33,34 @@ body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-seri
 .gh{display:grid;place-items:center;width:2.9rem;height:2.9rem;border-radius:50%;color:var(--ink)}
 .gh svg{width:24px;height:24px;fill:currentColor}
 a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.meter,.replay{position:absolute;left:6vw;bottom:4svh;z-index:4;font:400 .85rem 'JetBrains Mono',monospace;color:var(--muted)}
-.meter{display:flex;align-items:center;gap:.9rem;transition:opacity .6s}
-.bar{width:min(180px,30vw);height:2px;background:color-mix(in srgb,var(--ink) 15%,transparent);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+.replay{position:absolute;left:6vw;bottom:4svh;z-index:4;font:400 .85rem 'JetBrains Mono',monospace;color:var(--muted)}
 .replay{background:none;border:0;padding:0;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s}
-.done .meter{opacity:0}
 .done .replay{opacity:1;pointer-events:auto}
 .js .ch{transform:translateY(105%)}
 .js .tl,.js .c{opacity:0}
 .js .photo{transform:translateY(104%)}
 .js .reveal{opacity:0;transform:translateY(12px)}
-.play .ch{animation:rise .9s var(--ease) calc(.25s + var(--i)*.08s) both}
-.play .tl{animation:fade .7s ease-out calc(1.25s + var(--i)*.045s) both}
-.play .photo{animation:up 1.25s var(--ease) 1.9s both}
-.play .c{animation:pop 1.1s var(--ease) calc(1.2s + var(--i)*.15s) both}
+.play .ch{animation:rise .9s var(--ease) calc(.1s + var(--i)*.07s) both}
+.play .tl{animation:fade .7s ease-out calc(.75s + var(--i)*.04s) both}
+.play .photo{animation:up 1.15s var(--ease) 1s both}
+.play .c{animation:pop 1.1s var(--ease) calc(.5s + var(--i)*.12s) both}
 .done .reveal{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--d,0)*.12s)}
 @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
 @keyframes fade{from{opacity:0;transform:translateY(.4em);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 @keyframes up{from{transform:translateY(104%)}to{transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.curtain{display:none;position:absolute;inset:0;z-index:10;background:#1B1620;color:#FBF4E8}
+.js .curtain{display:block}
+.curtain::after{content:"";position:absolute;left:0;right:0;top:100%;height:16vh;background:#1B1620;border-radius:0 0 50% 50%/0 0 100% 100%}
+.greet{position:absolute;top:50svh;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.9rem;overflow:hidden;padding:.15em .3em;white-space:nowrap;font:500 clamp(2rem,5.5vw,4.2rem)/1.1 Fraunces,Georgia,serif;letter-spacing:-.01em}
+.dot{width:.28em;height:.28em;border-radius:50%;background:currentColor;flex:none}
+.gw{display:inline-block;animation:gin .8s var(--ease) both}
+.swap .gw{animation:gswap .8s var(--ease) both}
+.hint{position:absolute;top:94svh;left:0;right:0;text-align:center;font:400 .8rem 'JetBrains Mono',monospace;opacity:.55}
+.lift .curtain{animation:lift 1.1s cubic-bezier(.76,0,.24,1) both}
+@keyframes gin{from{transform:translateY(110%)}to{transform:none}}
+@keyframes gswap{from{transform:translateY(110%)}to{transform:none}}
+@keyframes lift{to{transform:translateY(calc(-100% - 16vh));visibility:hidden}}
 .skip *{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important;transition-delay:0s!important}
 @media (prefers-reduced-motion:reduce){.stage *{animation-duration:.01ms!important;animation-delay:0s!important}}
 @media (max-width:900px){
@@ -64,7 +72,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 .c1{right:50%;margin-right:calc(var(--pw)*-.52)}
 .c2{left:auto;right:6vw;bottom:calc(var(--ph)*.9)}
 .c3{top:3svh;right:5vw}
-.meter,.replay{bottom:auto;top:3svh}
+.replay{bottom:auto;top:3svh}
 }
 </style>
 </head>
@@ -90,12 +98,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
     </div>
   </section>
 
-  <div class="meter" aria-hidden="true"><span><span id="n">0</span>%</span><span class="bar"><i id="bar"></i></span><span>click to skip</span></div>
+  <div class="curtain" aria-hidden="true"><div class="greet"><span class="dot"></span><span class="gw" id="gw"></span></div><span class="hint">click to skip</span></div>
   <button class="replay" id="replay" type="button">Replay intro</button>
 </main>
 <script>
 (function(){
-var st=document.getElementById('stage'),n=document.getElementById('n'),bar=document.getElementById('bar'),raf,t0,dur,fin=true;
+var st=document.getElementById('stage'),gw=document.getElementById('gw'),tm=[];
 document.querySelectorAll('[data-split]').forEach(function(el){
   var t=el.textContent.trim(),k=el.dataset.split,i=0;
   el.setAttribute('aria-label',t);el.textContent='';
@@ -105,26 +113,24 @@ document.querySelectorAll('[data-split]').forEach(function(el){
     el.appendChild(s);
   });
 });
+function greeting(){var h=new Date().getHours();return h>=5&&h<12?'Good morning':h>=12&&h<17?'Good afternoon':h>=17&&h<22?'Good evening':'Hello, night owl'}
+function at(ms,fn){tm.push(setTimeout(fn,ms))}
 function finish(){
-  if(fin)return;fin=true;cancelAnimationFrame(raf);
-  n.textContent='100';bar.style.transform='scaleX(1)';st.classList.add('done');
+  tm.forEach(clearTimeout);tm=[];
+  st.classList.add('play','lift','done');
   try{sessionStorage.setItem('shiyas_intro','1')}catch(e){}
 }
-function tick(now){
-  var p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,2);
-  n.textContent=Math.round(e*100);bar.style.transform='scaleX('+e+')';
-  if(p<1)raf=requestAnimationFrame(tick);else finish();
-}
 function play(skip){
-  fin=false;cancelAnimationFrame(raf);
-  st.classList.remove('play','done','skip');void st.offsetWidth;
-  n.textContent='0';bar.style.transform='scaleX(0)';
-  st.classList.add('play');
+  tm.forEach(clearTimeout);tm=[];
+  st.classList.remove('play','lift','done','skip','swap');void st.offsetWidth;
+  gw.textContent=greeting();
   if(skip){st.classList.add('skip');finish();return}
-  dur=matchMedia('(prefers-reduced-motion: reduce)').matches?700:3000;
-  t0=performance.now();raf=requestAnimationFrame(tick);
+  var r=matchMedia('(prefers-reduced-motion: reduce)').matches?.4:1;
+  at(1300*r,function(){gw.textContent='SHIYAS';st.classList.add('swap')});
+  at(2200*r,function(){st.classList.add('lift','play')});
+  at(3800*r,finish);
 }
-function skipNow(){if(!fin){st.classList.add('skip');finish()}}
+function skipNow(){if(!st.classList.contains('done')){st.classList.add('skip');finish()}}
 st.addEventListener('click',skipNow);
 document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Enter')skipNow()});
 document.getElementById('replay').addEventListener('click',function(e){e.stopPropagation();play(false)});
