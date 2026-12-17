@@ -36,6 +36,7 @@ body{background:var(--canvas);color:var(--white);font-family:'Plus Jakarta Sans'
 /* hero */
 .wrap{height:200vh}
 .hero{position:sticky;top:0;height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:520px;overflow:hidden;background:var(--canvas)}
+.hero-content-wrapper{position:absolute;inset:0;transform-origin:50% 100%;will-change:transform;opacity:0}
 .portrait-pos{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:2}
 .portrait{position:relative;overflow:hidden;width:min(109.2svh,100vw);aspect-ratio:900/717;transform-origin:50% 100%}
 .portrait img{position:absolute;left:0;top:0;width:100%;height:auto;display:block}
@@ -83,6 +84,7 @@ a:focus-visible{outline:2px solid var(--white);outline-offset:4px}
 <main class="hero" id="hero">
   <h1 class="sr">Shiyas, Data Scientist</h1>
 
+  <div class="hero-content-wrapper">
   <div class="portrait-pos"><div class="portrait" data-reveal><img src="assets/shiyas.webp" width="900" height="928" alt="Portrait of Shiyas"></div></div>
 
   <header class="top">
@@ -107,6 +109,7 @@ a:focus-visible{outline:2px solid var(--white);outline-offset:4px}
       <div class="group"><span>Shiyas</span><span class="dash">—</span><span>Shiyas</span><span class="dash">—</span><span>Shiyas</span><span class="dash">—</span></div>
       <div class="group"><span>Shiyas</span><span class="dash">—</span><span>Shiyas</span><span class="dash">—</span><span>Shiyas</span><span class="dash">—</span></div>
     </div>
+  </div>
   </div>
 </main>
 </div>
@@ -191,18 +194,15 @@ tl.add(function(){setWord('en');gsap.fromTo(gt,{y:14,opacity:0},{y:0,opacity:1,d
   .to(o,{c:0,duration:.4,ease:'power3.in',onUpdate:draw},'lift+=.4')
   .add(function(){pre.style.display='none'},'lift+=.9')
   .add(function(){
-    var hr=document.getElementById('hero').getBoundingClientRect(),
-        tx=hr.left+hr.width/2,ty=hr.bottom-24,
-        els=['.portrait','.pill','.role-pos > div','.brand','.nav','.marquee'].map(function(q){return document.querySelector(q)});
-    gsap.fromTo(els,{opacity:0},{opacity:1,duration:.25,ease:'none',stagger:.08});
-    gsap.fromTo(els,{
-      transformOrigin:'50% 50%',
-      x:function(i,el){var r=el.getBoundingClientRect();return tx-(r.left+r.width/2)},
-      y:function(i,el){var r=el.getBoundingClientRect();return ty-(r.top+r.height/2)},
-      scale:function(i,el){var r=el.getBoundingClientRect();return 14/Math.max(r.width,r.height)}
-    },{x:0,y:0,scale:1,duration:1.2,ease:'power3.out',stagger:.08,clearProps:'transform,transformOrigin',
-      onComplete:function(){root.classList.remove('is-loading');if(lenis)lenis.start()}});
-  },'lift+=.4');
+    var content=document.querySelector('.hero-content-wrapper');
+    gsap.set(content,{y:150,scale:.05,opacity:0,transformOrigin:'50% 100%'});
+    gsap.timeline({onComplete:function(){
+      root.classList.remove('is-loading');
+      if(lenis)lenis.start();
+    }})
+      .to(content,{y:0,scale:1,duration:1.35,ease:'expo.out',clearProps:'transform'})
+      .to(content,{opacity:1,duration:.2,ease:'power1.out'},0);
+  },'lift+=.9');
 })();
 </script>
 </body>
