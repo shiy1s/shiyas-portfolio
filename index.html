@@ -52,7 +52,8 @@ body{background:var(--canvas);color:var(--white);font-family:'Plus Jakarta Sans'
 a:focus-visible{outline:2px solid var(--white);outline-offset:4px}
 .pill-pos{position:absolute;left:0;top:47%;transform:translateY(-50%);z-index:3}
 .pill{display:flex;align-items:center;gap:1.5rem;background:var(--ink);border-radius:0 50px 50px 0;padding:16px 20px 16px 32px;font-size:14px;line-height:1.3}
-.globe{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--canvas);flex:none}
+.globe{display:block;width:48px;height:48px;border-radius:50%;background:var(--canvas);overflow:hidden;flex:none}
+.globe img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .globe svg{width:26px;height:26px;fill:none;stroke:var(--white);stroke-width:1.3;animation:spin 18s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .role-pos{position:absolute;right:5%;top:47%;transform:translateY(-50%);max-width:min(22vw,22rem);z-index:3}
@@ -99,7 +100,7 @@ a:focus-visible{outline:2px solid var(--white);outline-offset:4px}
 
   <div class="pill-pos"><div class="pill">
     <p style="margin:0">Located<br>in Kerala, India</p>
-    <span class="globe" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.5 7.5h15M4.5 16.5h15"/></svg></span>
+    <span class="globe"><img src="assets/shiyas.webp" alt="Shiyas"></span>
   </div></div>
 
   <div class="role-pos"><div>
