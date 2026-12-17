@@ -198,12 +198,12 @@ tl.add(function(){setWord('en');gsap.fromTo(gt,{y:14,opacity:0},{y:0,opacity:1,d
   .add(function(){pre.style.display='none'},'lift+=.9')
   .add(function(){
     var content=document.querySelector('.hero-content-wrapper');
-    gsap.set(content,{y:36,scale:.94,opacity:0,transformOrigin:'50% 100%'});
+    gsap.set(content,{y:80,opacity:0});
     gsap.timeline({onComplete:function(){
       root.classList.remove('is-loading');
       if(lenis)lenis.start();
     }})
-      .to(content,{y:0,scale:1,duration:1.2,ease:'expo.out',clearProps:'transform'})
+      .to(content,{y:0,duration:1.2,ease:'expo.out',clearProps:'transform'})
       .to(content,{opacity:1,duration:.2,ease:'power1.out'},0);
   },'lift+=.9');
 })();
