@@ -189,7 +189,7 @@ tl.add(function(){setWord('en');gsap.fromTo(gt,{y:14,opacity:0},{y:0,opacity:1,d
   .to(pre,{yPercent:-100,y:-curveH,duration:.8,ease:'expo.inOut'},'lift')
   .to(o,{c:140,duration:.4,ease:'power2.out',onUpdate:draw},'lift')
   .to(o,{c:0,duration:.4,ease:'power3.in',onUpdate:draw},'lift+=.4')
-  .fromTo('[data-reveal]',{y:60,opacity:0},{y:0,opacity:1,duration:.5,ease:'power3.out',clearProps:'transform'},'lift')
+  .fromTo('[data-reveal]',{y:80,opacity:0},{y:0,opacity:1,duration:.5,ease:'power3.out',clearProps:'transform'},'lift+=.45')
   .add(function(){pre.style.display='none';root.classList.remove('is-loading');if(lenis)lenis.start()},'lift+=.9');
 })();
 </script>
