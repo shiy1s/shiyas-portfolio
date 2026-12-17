@@ -189,8 +189,20 @@ tl.add(function(){setWord('en');gsap.fromTo(gt,{y:14,opacity:0},{y:0,opacity:1,d
   .to(pre,{yPercent:-100,y:-curveH,duration:.8,ease:'expo.inOut'},'lift')
   .to(o,{c:140,duration:.4,ease:'power2.out',onUpdate:draw},'lift')
   .to(o,{c:0,duration:.4,ease:'power3.in',onUpdate:draw},'lift+=.4')
-  .fromTo('[data-reveal]',{y:80,opacity:0},{y:0,opacity:1,duration:.5,ease:'power3.out',clearProps:'transform'},'lift+=.45')
-  .add(function(){pre.style.display='none';root.classList.remove('is-loading');if(lenis)lenis.start()},'lift+=.9');
+  .add(function(){pre.style.display='none'},'lift+=.9')
+  .add(function(){
+    var hr=document.getElementById('hero').getBoundingClientRect(),
+        tx=hr.left+hr.width/2,ty=hr.bottom-24,
+        els=['.portrait','.pill','.role-pos > div','.brand','.nav','.marquee'].map(function(q){return document.querySelector(q)});
+    gsap.fromTo(els,{opacity:0},{opacity:1,duration:.25,ease:'none',stagger:.08});
+    gsap.fromTo(els,{
+      transformOrigin:'50% 50%',
+      x:function(i,el){var r=el.getBoundingClientRect();return tx-(r.left+r.width/2)},
+      y:function(i,el){var r=el.getBoundingClientRect();return ty-(r.top+r.height/2)},
+      scale:function(i,el){var r=el.getBoundingClientRect();return 14/Math.max(r.width,r.height)}
+    },{x:0,y:0,scale:1,duration:1.2,ease:'power3.out',stagger:.08,clearProps:'transform,transformOrigin',
+      onComplete:function(){root.classList.remove('is-loading');if(lenis)lenis.start()}});
+  },'lift+=.4');
 })();
 </script>
 </body>
