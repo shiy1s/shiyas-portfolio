@@ -65,6 +65,34 @@ a:focus-visible{outline:2px solid var(--white);outline-offset:4px}
 .group span{display:block}
 .group .dash{margin:0 .3em}
 
+/* selected projects */
+.work-section{position:relative;background:var(--ink);color:var(--white);padding:clamp(5rem,10vw,9rem) clamp(1.25rem,7vw,7rem) clamp(6rem,11vw,10rem)}
+.work-inner{max-width:1440px;margin:0 auto}
+.work-kicker{display:flex;align-items:center;gap:.75rem;margin:0 0 1.5rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#AEB1B3}
+.work-kicker::before{content:"";width:28px;height:1px;background:#AEB1B3}
+.work-heading{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:clamp(3rem,6vw,5rem)}
+.work-heading h2{margin:0;font-size:clamp(3.5rem,8vw,7.5rem);font-weight:500;letter-spacing:-.075em;line-height:.9}
+.work-heading p{max-width:280px;margin:0 0 .35rem;color:#B9BBBD;font-size:.95rem;line-height:1.7}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#45474A;border:1px solid #45474A}
+.project-card{min-height:310px;background:var(--ink);padding:clamp(1.5rem,3vw,2.75rem);display:flex;flex-direction:column;justify-content:space-between;transition:background .35s ease}
+.project-card:hover{background:#25272A}
+.project-top{display:flex;justify-content:space-between;align-items:center;color:#AEB1B3;font-size:.78rem;letter-spacing:.08em}
+.project-index{font-variant-numeric:tabular-nums}
+.project-type{border:1px solid #55585B;border-radius:50px;padding:.45rem .8rem;letter-spacing:0;text-transform:none}
+.project-card h3{margin:3.5rem 0 .85rem;font-size:clamp(1.65rem,3vw,2.5rem);font-weight:500;letter-spacing:-.045em;line-height:1.12}
+.project-card p{max-width:540px;margin:0;color:#B9BBBD;font-size:.95rem;line-height:1.75}
+.project-tags{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:2rem}
+.project-tags span{font-size:.75rem;color:#E2E3E4;border:1px solid #55585B;border-radius:50px;padding:.45rem .75rem}
+.work-note{margin:1.25rem 0 0;color:#929598;font-size:.78rem;line-height:1.6}
+@media(max-width:700px){
+ .work-section{padding-top:5rem;padding-bottom:5rem}
+ .work-heading{display:block}
+ .work-heading h2{font-size:clamp(3.5rem,17vw,5.5rem)}
+ .work-heading p{margin-top:1.5rem}
+ .project-grid{grid-template-columns:1fr}
+ .project-card{min-height:280px}
+}
+
 @media (max-width:700px){
 .nav{gap:1.25rem}
 .pill-pos{top:30%}
@@ -117,6 +145,43 @@ a:focus-visible{outline:2px solid var(--white);outline-offset:4px}
   </div>
 </main>
 </div>
+
+<section class="work-section" id="work" aria-labelledby="work-title">
+  <div class="work-inner">
+    <p class="work-kicker">Selected work · 2026</p>
+    <div class="work-heading">
+      <h2 id="work-title">Things<br>I’ve built.</h2>
+      <p>A selection of projects exploring machine learning, computer vision and data analysis.</p>
+    </div>
+    <div class="project-grid">
+      <article class="project-card">
+        <div class="project-top"><span class="project-index">01 / 03</span><span class="project-type">Machine Learning</span></div>
+        <div>
+          <h3>Air Quality Index Prediction</h3>
+          <p>Exploring environmental and pollutant data to build a machine learning model that predicts Air Quality Index (AQI).</p>
+          <div class="project-tags"><span>Python</span><span>Scikit-learn</span><span>Pandas</span><span>EDA</span></div>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-top"><span class="project-index">02 / 03</span><span class="project-type">Computer Vision</span></div>
+        <div>
+          <h3>Face Recognition Attendance System</h3>
+          <p>A Python-based attendance system that detects and recognizes faces, matches them against known encodings and records attendance.</p>
+          <div class="project-tags"><span>Python</span><span>OpenCV</span><span>face_recognition</span></div>
+        </div>
+      </article>
+      <article class="project-card">
+        <div class="project-top"><span class="project-index">03 / 03</span><span class="project-type">Data Analysis</span></div>
+        <div>
+          <h3>World Development Indicators</h3>
+          <p>Analyzing global development indicators to explore patterns and relationships across countries using visual data exploration.</p>
+          <div class="project-tags"><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span></div>
+        </div>
+      </article>
+    </div>
+    <p class="work-note">Project source links will be added when the repositories are published.</p>
+  </div>
+</section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
