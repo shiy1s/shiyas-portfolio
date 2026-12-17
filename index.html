@@ -37,6 +37,7 @@ body{background:var(--canvas);color:var(--white);font-family:'Plus Jakarta Sans'
 .wrap{height:200vh}
 .hero{position:sticky;top:0;height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:520px;overflow:hidden;background:var(--canvas)}
 .hero-content-wrapper{position:absolute;inset:0;transform-origin:50% 100%;will-change:transform}
+.js .hero-content-wrapper{opacity:0}
 .portrait-pos{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:2}
 .portrait{position:relative;overflow:hidden;width:min(109.2svh,100vw);aspect-ratio:900/717;transform-origin:50% 100%}
 .portrait img{position:absolute;left:0;top:0;width:100%;height:auto;display:block}
@@ -121,6 +122,8 @@ a:focus-visible{outline:2px solid var(--white);outline-offset:4px}
 (function(){
 var root=document.documentElement,pre=document.getElementById('pre');
 function show(){root.classList.remove('is-loading');if(pre)pre.style.display='none';
+  var content=document.querySelector('.hero-content-wrapper');
+  if(content)content.style.opacity=1;
   document.querySelectorAll('[data-reveal]').forEach(function(e){e.style.opacity=1})}
 if(!window.gsap||!window.ScrollTrigger){show();return}
 gsap.registerPlugin(ScrollTrigger);
@@ -168,7 +171,7 @@ document.querySelectorAll('.nav a').forEach(function(a){
 if(reduce){show();return}
 var h=new Date().getHours(),k=h>=5&&h<12?'m':h>=12&&h<17?'a':h>=17&&h<22?'e':'n';
 var T={
-m:{en:'Good morning',hi:'सुप्रभात',ar:'صباح الخير',ml:'സുപ്രഭാതം',es:'Buenos días',fr:'Bonjour',zh:'早上好',pt:'Bom dia',ru:'Доброе утро',ja:'おはようございます'},
+m:{en:'Good morning',hi:'सुप्रभात',ar:'صباح الخير',ml:'സുപ്രഭാതം',es:'Buenos días',fr:'Bonjour',zh:'早上好',pt:'Bom dia',ru:'Доброе уто',ja:'おはようございます'},
 a:{en:'Good afternoon',hi:'शुभ दोपहर',ar:'طاب يومك',ml:'ശുഭ അപരാഹ്നം',es:'Buenas tardes',fr:'Bon après-midi',zh:'下午好',pt:'Boa tarde',ru:'Добрый день',ja:'こんにちは'},
 e:{en:'Good evening',hi:'शुभ संध्या',ar:'مساء الخير',ml:'ശുഭ സായാഹ്നം',es:'Buenas noches',fr:'Bonsoir',zh:'晚上好',pt:'Boa noite',ru:'Добрый вечер',ja:'こんばんは'},
 n:{en:'Working late?',hi:'देर रात तक काम?',ar:'تعمل لوقت متأخر؟',ml:'വൈകി ജോലി ചെയ്യുകയാണോ?',es:'¿Trabajando hasta tarde?',fr:'Tu travailles tard ?',zh:'这么晚还在工作？',pt:'Trabalhando até tarde?',ru:'Работаете допоздна?',ja:'遅くまでお仕事ですか？'}
