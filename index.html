@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shiyas | Data Scientist</title>
 <script>document.documentElement.classList.add('js','is-loading')</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500&family=Noto+Sans+Devanagari:wght@400&family=Noto+Sans+Arabic:wght@400&family=Noto+Sans+Malayalam:wght@400&family=Noto+Sans+SC:wght@400&family=Noto+Sans+JP:wght@400&display=swap">
 <style>
 :root{--canvas:#999D9E;--ink:#1C1D20;--white:#fff;--ease:cubic-bezier(.16,1,.3,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -20,7 +20,16 @@ body{background:var(--canvas);color:var(--white);font-family:'Plus Jakarta Sans'
 /* preloader */
 .pre{display:none;position:fixed;inset:0;z-index:100;background:var(--ink);color:var(--white);align-items:center;justify-content:center}
 .js .pre{display:flex}
-.greet{display:flex;align-items:center;gap:.7em;font-size:clamp(2.2rem,4.5vw,4rem);font-weight:400;letter-spacing:-.02em;opacity:0}
+.greet{display:flex;align-items:center;justify-content:center;gap:.7em;max-width:90vw;font-size:clamp(2.2rem,4.5vw,4rem);font-weight:400;line-height:1.3;text-align:center;opacity:0}
+.greet.alt{font-size:clamp(1.7rem,3.6vw,3.2rem)}
+.greet.alt #gt{color:#C9CACF}
+#gt{display:block}
+#gt[lang=en]{letter-spacing:-.02em}
+#gt[lang=hi]{font-family:'Noto Sans Devanagari','Plus Jakarta Sans',sans-serif}
+#gt[lang=ar]{font-family:'Noto Sans Arabic','Plus Jakarta Sans',sans-serif}
+#gt[lang=ml]{font-family:'Noto Sans Malayalam','Plus Jakarta Sans',sans-serif}
+#gt[lang=zh]{font-family:'Noto Sans SC','Plus Jakarta Sans',sans-serif}
+#gt[lang=ja]{font-family:'Noto Sans JP','Plus Jakarta Sans',sans-serif}
 .dot{width:.2em;height:.2em;border-radius:50%;background:var(--white);flex:none}
 .curve{position:absolute;left:0;top:calc(100% - 1px);width:100%;height:14vh;fill:var(--ink);display:block}
 
@@ -154,15 +163,28 @@ document.querySelectorAll('.nav a').forEach(function(a){
 
 /* preloader */
 if(reduce){show();return}
-var h=new Date().getHours();
-var word=h>=5&&h<12?'Good morning':h>=12&&h<17?'Good afternoon':h>=17&&h<22?'Good evening':'Working late?';
-document.getElementById('gt').textContent=word;
+var h=new Date().getHours(),k=h>=5&&h<12?'m':h>=12&&h<17?'a':h>=17&&h<22?'e':'n';
+var T={
+m:{en:'Good morning',hi:'सुप्रभात',ar:'صباح الخير',ml:'സുപ്രഭാതം',es:'Buenos días',fr:'Bonjour',zh:'早上好',pt:'Bom dia',ru:'Доброе утро',ja:'おはようございます'},
+a:{en:'Good afternoon',hi:'शुभ दोपहर',ar:'طاب يومك',ml:'ശുഭ അപരാഹ്നം',es:'Buenas tardes',fr:'Bon après-midi',zh:'下午好',pt:'Boa tarde',ru:'Добрый день',ja:'こんにちは'},
+e:{en:'Good evening',hi:'शुभ संध्या',ar:'مساء الخير',ml:'ശുഭ സായാഹ്നം',es:'Buenas noches',fr:'Bonsoir',zh:'晚上好',pt:'Boa noite',ru:'Добрый вечер',ja:'こんばんは'},
+n:{en:'Working late?',hi:'देर रात तक काम?',ar:'تعمل لوقت متأخر؟',ml:'വൈകി ജോലി ചെയ്യുകയാണോ?',es:'¿Trabajando hasta tarde?',fr:'Tu travailles tard ?',zh:'这么晚还在工作？',pt:'Trabalhando até tarde?',ru:'Работаете допоздна?',ja:'遅くまでお仕事ですか？'}
+};
+var F={hi:'Noto Sans Devanagari',ar:'Noto Sans Arabic',ml:'Noto Sans Malayalam',zh:'Noto Sans SC',ja:'Noto Sans JP'};
+var ORDER=['hi','ar','ml','es','fr','zh','pt','ru','ja'];
+var greet=document.getElementById('greet'),gt=document.getElementById('gt');
+function setWord(l){gt.lang=l;gt.dir=l==='ar'?'rtl':'ltr';gt.textContent=T[k][l];greet.classList.toggle('alt',l!=='en')}
+setWord('en');
+if(document.fonts&&document.fonts.load)ORDER.forEach(function(l){if(F[l])document.fonts.load('400 1em "'+F[l]+'"',T[k][l]).catch(function(){})});
 var cp=document.getElementById('cp'),o={c:0};
 function draw(){cp.setAttribute('d','M0 0H100V0Q50 '+o.c+' 0 0Z')}
 var curveH=innerHeight*.14;
 var tl=gsap.timeline();
-tl.fromTo('#greet',{opacity:0,y:20},{opacity:1,y:0,duration:.8,ease:'power3.out'})
-  .to({}, {duration:1.2})
+tl.fromTo('#greet',{opacity:0,y:20},{opacity:1,y:0,duration:.7,ease:'power3.out'})
+  .to({}, {duration:.6});
+ORDER.forEach(function(l){tl.add(function(){setWord(l)}).to({}, {duration:.15})});
+tl.add(function(){setWord('en');gsap.fromTo(gt,{y:14,opacity:0},{y:0,opacity:1,duration:.4,ease:'power3.out'})})
+  .to({}, {duration:.7})
   .addLabel('lift')
   .to(pre,{yPercent:-100,y:-curveH,duration:.8,ease:'expo.inOut'},'lift')
   .to(o,{c:140,duration:.4,ease:'power2.out',onUpdate:draw},'lift')
